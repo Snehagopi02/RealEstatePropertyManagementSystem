@@ -1,0 +1,76 @@
+<template>
+
+    <lightning-card title="Property List">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-layout multiple-rows>
+
+                <lightning-layout-item size="4">
+                    <lightning-input
+                        type="number"
+                        label="Maximum Price"
+                        value={maxPrice}
+                        onchange={handlePrice}>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="4">
+                    <lightning-combobox
+                        label="Status"
+                        value={status}
+                        options={statusOptions}
+                        onchange={handleStatus}>
+                    </lightning-combobox>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="4">
+                    <lightning-combobox
+                        label="Furnishing"
+                        value={furnishingStatus}
+                        options={furnishingOptions}
+                        onchange={handleFurnishing}>
+                    </lightning-combobox>
+                </lightning-layout-item>
+
+            </lightning-layout>
+
+            <br/>
+
+            <lightning-button
+                label="Search"
+                variant="brand"
+                onclick={search}>
+            </lightning-button>
+
+        </div>
+
+        <lightning-datatable
+            key-field="Id"
+            data={properties}
+            columns={columns}>
+        </lightning-datatable>
+
+        <div class="slds-p-around_medium slds-align_absolute-center">
+
+            <lightning-button
+                label="Previous"
+                onclick={previous}
+                disabled={disablePrevious}>
+            </lightning-button>
+
+            <span class="slds-p-horizontal_medium">
+                Page {pageNumber}
+            </span>
+
+            <lightning-button
+                label="Next"
+                onclick={next}
+                disabled={disableNext}>
+            </lightning-button>
+
+        </div>
+
+    </lightning-card>
+
+</template>
